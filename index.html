@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>PSY 210 Trauma-Informed Case Reasoning Lab</title>
+
+  <style>
+    :root {
+      --navy: #17365d;
+      --blue: #2e74b5;
+      --pale-blue: #edf4fa;
+      --gold: #b88718;
+      --ink: #1f2937;
+      --muted: #5b6573;
+      --border: #cbd5e1;
+      --background: #f5f7fa;
+      --white: #ffffff;
+      --danger: #8b1e2d;
+      --success: #166534;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.55;
+    }
+
+    header {
+      padding: 2rem 1rem;
+      color: var(--white);
+      background: linear-gradient(120deg, var(--navy), #285f91);
+    }
+
+    .container {
+      width: min(1000px, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      margin: 0;
+      color: #ffe09a;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    h1 {
+      margin: 0.25rem 0;
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      line-height: 1.08;
+    }
+
+    h2,
+    h3 {
+      color: var(--navy);
+    }
+
+    .privacy-notice {
+      margin: 1.25rem 0;
+      padding: 0.9rem 1rem;
+      background: #fff4cc;
+      border-left: 5px solid var(--gold);
+    }
+
+    .step-navigation {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    button {
+      padding: 0.7rem 1rem;
+      border: 0;
+      border-radius: 7px;
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .step-navigation button {
+      flex: 1;
+      min-width: 115px;
+    }
+
+    button:hover {
+      background: var(--blue);
+    }
+
+    button:focus,
+    textarea:focus,
+    pre:focus {
+      outline: 3px solid #f6c85f;
+      outline-offset: 2px;
+    }
+
+    .step-navigation button.active {
+      background: var(--blue);
+      outline: 3px solid #f6c85f;
+    }
+
+    button.secondary {
+      background: #e2e8f0;
+      color: var(--navy);
+    }
+
+    button.danger {
+      background: var(--danger);
+    }
+
+    .step {
+      display: none;
+      margin-bottom: 1.5rem;
+      padding: 1.25rem;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 3px 12px rgba(23, 54, 93, 0.08);
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    .case-box,
+    .reasoning-box {
+      margin: 1rem 0;
+      padding: 1rem;
+      background: var(--pale-blue);
+      border-left: 5px solid var(--blue);
+    }
+
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.7rem;
+      margin: 1rem 0;
+    }
+
+    .principle {
+      padding: 0.8rem;
+      background: var(--pale-blue);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .principle strong {
+      display: block;
+      color: var(--navy);
+    }
+
+    .field {
+      display: block;
+      margin: 1rem 0;
+    }
+
+    .field-title {
+      display: block;
+      margin-bottom: 0.35rem;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 105px;
+      padding: 0.75rem;
+      border: 1px solid #94a3b8;
+      border-radius: 7px;
+      font: inherit;
+      resize: vertical;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+
+    .summary {
+      min-height: 350px;
+      padding: 1rem;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .status {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    footer {
+      width: min(1000px, calc(100% - 2rem));
+      margin: 1rem auto;
+      padding: 1rem 0 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .step-navigation button {
+        min-width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <p class="eyebrow">PSY 210 · WEEK 5 CLINICAL REASONING LAB</p>
+
+      <h1>Trauma-Informed Case Reasoning Lab</h1>
+
+      <p>
+        Ask what happened, what changed, what protects, and what evidence is
+        still missing.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="privacy-notice">
+      <strong>Content and privacy notice:</strong>
+      Use only the fictional Nia Thompson case. Personal trauma disclosure is
+      never required. Your responses remain in this browser and are not sent
+      to a server.
+    </div>
+
+    <nav class="step-navigation" aria-label="Activity steps">
+      <button type="button" data-step="0">1. Case</button>
+      <button type="button" data-step="1">2. Evidence</button>
+      <button type="button" data-step="2">3. Pattern</button>
+      <button type="button" data-step="3">4. Response</button>
+      <button type="button" data-step="4">5. Export</button>
+    </nav>
+
+    <!-- STEP 1 -->
+    <section class="step active" id="step-0">
+      <h2>Nia: New Information</h2>
+
+      <div class="case-box">
+        <p>
+          Nia reports that her repeated checking intensified after she
+          assisted during a frightening respiratory emergency three months
+          ago.
+        </p>
+
+        <p>
+          She experiences unwanted memories, becomes highly alert around
+          alarms, avoids discussing the event, sleeps poorly, and feels guilty
+          even though the patient survived.
+        </p>
+
+        <p>
+          Nia continues working and values her team, family, and choir.
+        </p>
+      </div>
+
+      <div class="reasoning-box">
+        <strong>Professional boundary:</strong>
+        These details identify important assessment priorities. They do not
+        establish posttraumatic stress disorder or any other diagnosis.
+      </div>
+
+      <h3>Trauma-Informed Principles</h3>
+
+      <div class="principles-grid">
+        <div class="principle">
+          <strong>Safety</strong>
+          Support physical and emotional safety.
+        </div>
+
+        <div class="principle">
+          <strong>Transparency</strong>
+          Explain why questions are being asked.
+        </div>
+
+        <div class="principle">
+          <strong>Choice</strong>
+          Offer meaningful options and permission to pause.
+        </div>
+
+        <div class="principle">
+          <strong>Collaboration</strong>
+          Include the person in priorities and decisions.
+        </div>
+
+        <div class="principle">
+          <strong>Empowerment</strong>
+          Recognize strengths, skills, and agency.
+        </div>
+
+        <div class="principle">
+          <strong>Cultural Responsiveness</strong>
+          Explore meanings and context without stereotyping.
+        </div>
+      </div>
+
+      <button type="button" onclick="showStep(1)">
+        Begin the Analysis
+      </button>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="step" id="step-1">
+      <h2>Separate Evidence From Assumptions</h2>
+
+      <label class="field" for="facts">
+        <span class="field-title">Directly Supported Facts</span>
+
+        <textarea
+          id="facts"
+          placeholder="What does the case explicitly state? Include only observable or reported information."
+        ></textarea>
+      </label>
+
+      <label class="field" for="unknowns">
+        <span class="field-title">Material Unknowns</span>
+
+        <textarea
+          id="unknowns"
+          placeholder="What exposure, duration, frequency, impairment, health, substance, developmental, occupational, or contextual information remains unknown?"
+        ></textarea>
+      </label>
+
+      <label class="field" for="timeline">
+        <span class="field-title">Timeline and Change</span>
+
+        <textarea
+          id="timeline"
+          placeholder="What occurred before, during, and after the stressful event? What changed, and when?"
+        ></textarea>
+      </label>
+
+      <div class="actions">
+        <button type="button" class="secondary" onclick="showStep(0)">
+          Back
+        </button>
+
+        <button type="button" onclick="showStep(2)">
+          Examine the Pattern
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="step" id="step-2">
+      <h2>Organize the Pattern Without Diagnosing</h2>
+
+      <label class="field" for="clusters">
+        <span class="field-title">Possible Symptom Clusters</span>
+
+        <textarea
+          id="clusters"
+          placeholder="Organize possible evidence related to intrusion, avoidance, negative cognition or mood, arousal or reactivity, and dissociation. Mark missing evidence."
+        ></textarea>
+      </label>
+
+      <label class="field" for="function">
+        <span class="field-title">Function and Context</span>
+
+        <textarea
+          id="function"
+          placeholder="What triggers, consequences, workplace conditions, learning processes, and personal meanings may shape the pattern?"
+        ></textarea>
+      </label>
+
+      <label class="field" for="strengths">
+        <span class="field-title">Strengths and Protective Factors</span>
+
+        <textarea
+          id="strengths"
+          placeholder="Identify relationships, values, skills, community resources, agency, prior coping, or other protective factors."
+        ></textarea>
+      </label>
+
+      <label class="field" for="culture">
+        <span class="field-title">Culture, Identity, and Context</span>
+
+        <textarea
+          id="culture"
+          placeholder="How might culture, identity, family and professional roles, inequity, stigma, discrimination, community, and access shape meaning or help seeking?"
+        ></textarea>
+      </label>
+
+      <div class="actions">
+        <button type="button" class="secondary" onclick="showStep(1)">
+          Back
+        </button>
+
+        <button type="button" onclick="showStep(3)">
+          Plan a Trauma-Informed Response
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="step" id="step-3">
+      <h2>Plan a Trauma-Informed Response</h2>
+
+      <label class="field" for="safety">
+        <span class="field-title">
+          Immediate Safety and Stabilization
+        </span>
+
+        <textarea
+          id="safety"
+          placeholder="What safety, functioning, sleep, health, substance, and support information should be assessed first without assuming that Nia is dangerous?"
+        ></textarea>
+      </label>
+
+      <label class="field" for="questions">
+        <span class="field-title">Choice-Centered Questions</span>
+
+        <textarea
+          id="questions"
+          placeholder="Write open questions that communicate purpose, request permission, offer choice, and avoid demanding unnecessary details."
+        ></textarea>
+      </label>
+
+      <label class="field" for="supports">
+        <span class="field-title">Supports and Next Steps</span>
+
+        <textarea
+          id="supports"
+          placeholder="Identify collaborative supports, referral needs, evidence-based principles, accommodations, or monitoring priorities without prescribing treatment."
+        ></textarea>
+      </label>
+
+      <label class="field" for="boundary">
+        <span class="field-title">
+          Differential and Diagnostic Boundary
+        </span>
+
+        <textarea
+          id="boundary"
+          placeholder="What evidence would help distinguish PTSD, acute stress disorder, adjustment disorder, anxiety or OCD processes, normative stress, medical factors, or other explanations?"
+        ></textarea>
+      </label>
+
+      <div class="actions">
+        <button type="button" class="secondary" onclick="showStep(2)">
+          Back
+        </button>
+
+        <button type="button" onclick="showStep(4)">
+          Create Summary
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="step" id="step-4">
+      <h2>Export Your Trauma-Informed Case Summary</h2>
+
+      <p>
+        Copy or download the completed summary and submit it according to the
+        Canvas assignment instructions.
+      </p>
+
+      <pre class="summary" id="summary" tabindex="0"></pre>
+
+      <p class="status" id="status" aria-live="polite"></p>
+
+      <div class="actions">
+        <button type="button" class="secondary" onclick="showStep(3)">
+          Back
+        </button>
+
+        <button type="button" onclick="copySummary()">
+          Copy Summary
+        </button>
+
+        <button type="button" onclick="downloadSummary()">
+          Download Summary
+        </button>
+
+        <button type="button" class="danger" onclick="resetLab()">
+          Reset Activity
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    This educational activity supports trauma-informed clinical reasoning. It
+    does not provide diagnosis, assessment, or treatment advice.
+  </footer>
+
+  <script>
+    const storageKey = "psy210-trauma-informed-reasoning-lab";
+
+    const blankState = {
+      facts: "",
+      unknowns: "",
+      timeline: "",
+      clusters: "",
+      function: "",
+      strengths: "",
+      culture: "",
+      safety: "",
+      questions: "",
+      supports: "",
+      boundary: ""
+    };
+
+    let labState = loadState();
+
+    function loadState() {
+      try {
+        const savedState = localStorage.getItem(storageKey);
+
+        return savedState
+          ? { ...blankState, ...JSON.parse(savedState) }
+          : { ...blankState };
+      } catch (error) {
+        return { ...blankState };
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(storageKey, JSON.stringify(labState));
+    }
+
+    function connectFields() {
+      Object.keys(blankState).forEach((fieldName) => {
+        const field = document.getElementById(fieldName);
+
+        field.value = labState[fieldName] || "";
+
+        field.addEventListener("input", function () {
+          labState[fieldName] = this.value;
+          saveState();
+        });
+      });
+    }
+
+    function showStep(stepNumber) {
+      document.querySelectorAll(".step").forEach((section, index) => {
+        section.classList.toggle("active", index === stepNumber);
+      });
+
+      document
+        .querySelectorAll(".step-navigation button")
+        .forEach((button, index) => {
+          button.classList.toggle("active", index === stepNumber);
+
+          if (index === stepNumber) {
+            button.setAttribute("aria-current", "step");
+          } else {
+            button.removeAttribute("aria-current");
+          }
+        });
+
+      if (stepNumber === 4) {
+        buildSummary();
+      }
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+
+    function displayValue(value) {
+      return value.trim() || "Not yet entered";
+    }
+
+    function buildSummary() {
+      const summary = `
+PSY 210 TRAUMA-INFORMED CASE REASONING LAB
+CASE: Nia Thompson
+
+DIRECTLY SUPPORTED FACTS
+${displayValue(labState.facts)}
+
+MATERIAL UNKNOWNS
+${displayValue(labState.unknowns)}
+
+TIMELINE AND CHANGE
+${displayValue(labState.timeline)}
+
+POSSIBLE SYMPTOM CLUSTERS
+${displayValue(labState.clusters)}
+
+FUNCTION AND CONTEXT
+${displayValue(labState.function)}
+
+STRENGTHS AND PROTECTIVE FACTORS
+${displayValue(labState.strengths)}
+
+CULTURE, IDENTITY, AND CONTEXT
+${displayValue(labState.culture)}
+
+IMMEDIATE SAFETY AND STABILIZATION
+${displayValue(labState.safety)}
+
+CHOICE-CENTERED QUESTIONS
+${displayValue(labState.questions)}
+
+SUPPORTS AND NEXT STEPS
+${displayValue(labState.supports)}
+
+DIFFERENTIAL AND DIAGNOSTIC BOUNDARY
+${displayValue(labState.boundary)}
+
+PROFESSIONAL BOUNDARY
+This analysis organizes provisional evidence, alternatives, strengths, and
+missing information. It does not establish a diagnosis.
+      `.trim();
+
+      document.getElementById("summary").textContent = summary;
+
+      return summary;
+    }
+
+    async function copySummary() {
+      const status = document.getElementById("status");
+
+      try {
+        await navigator.clipboard.writeText(buildSummary());
+        status.textContent = "Your case summary was copied.";
+      } catch (error) {
+        status.textContent =
+          "Copying was blocked. Select the summary and copy it manually.";
+      }
+    }
+
+    function downloadSummary() {
+      const file = new Blob([buildSummary()], {
+        type: "text/plain"
+      });
+
+      const link = document.createElement("a");
+
+      link.href = URL.createObjectURL(file);
+      link.download = "PSY210_Trauma_Informed_Case_Reasoning.txt";
+      link.click();
+
+      URL.revokeObjectURL(link.href);
+
+      document.getElementById("status").textContent =
+        "Your case summary was downloaded.";
+    }
+
+    function resetLab() {
+      const confirmed = window.confirm(
+        "Are you sure you want to erase all responses saved in this browser?"
+      );
+
+      if (!confirmed) {
+        return;
+      }
+
+      localStorage.removeItem(storageKey);
+      labState = { ...blankState };
+      location.reload();
+    }
+
+    document
+      .querySelectorAll(".step-navigation button")
+      .forEach((button) => {
+        button.addEventListener("click", function () {
+          showStep(Number(this.dataset.step));
+        });
+      });
+
+    connectFields();
+    showStep(0);
+  </script>
+</body>
+</html>
